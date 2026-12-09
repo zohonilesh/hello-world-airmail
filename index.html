@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hello, World!</title>
+    <meta name="claude:search" content="An interactive 3D globe that says hello to the world: press the button and a paper plane flies to a new place, where a postcard shows how people there say hello, in their own script and voice. Collect stamps for 146 greetings across six continents, or let it fly around the world by itself. A greetings atlas and stamp-collecting game in airmail style: cobalt blue, cream paper, red flight paths." />
+    <meta name="description" content="Hello, World! said the way the world says it: an airmail globe that greets 146 places in their own languages." />
+    <meta name="theme-color" content="#1b2f97" />
+    <meta property="og:title" content="Hello, World!" />
+    <meta property="og:description" content="Say hello to the world in its own words. A paper plane, a postcard and a stamp for every greeting." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zohonilesh.github.io/hello-world-airmail/" />
+    <meta property="og:image" content="https://zohonilesh.github.io/hello-world-airmail/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A postcard reading こんにちは, hello in Japanese, beside a 3D globe with a flight path to Tokyo." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2f97'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23f6efe0' stroke-width='4'/%3E%3Cpath d='M13 32h38M32 13c-7 6-7 32 0 38M32 13c7 6 7 32 0 38' fill='none' stroke='%23f6efe0' stroke-width='3'/%3E%3Cpath d='M44 14l10-4-4 10-3-3z' fill='%23d63a26'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-BOV1duJl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cvd-fNB5.css">
+  </head>
+  <body>
+    <div id="app" class="app" data-view="intro">
+      <canvas id="globe" class="globe" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <button id="wordmark" class="wordmark" type="button" tabindex="-1">Hello, World<span class="sr-only">: back to the start</span></button>
+        <nav class="tools" aria-label="Tools">
+          <button id="btn-search" class="tool" type="button" aria-label="Search languages and places" aria-keyshortcuts="/ Control+K Meta+K">
+            <span class="ico" data-icon="search"></span><span class="tool-label">Search</span><kbd aria-hidden="true">/</kbd>
+          </button>
+          <button id="btn-album" class="tool" type="button" aria-label="Stamp album" aria-keyshortcuts="A">
+            <span class="ico" data-icon="stamp"></span><span class="album-count">0</span>
+          </button>
+          <button id="btn-sound" class="tool tool-icon" type="button" aria-label="Sound" aria-pressed="true" aria-keyshortcuts="M">
+            <span class="ico" data-icon="sound"></span>
+          </button>
+          <button id="btn-about" class="tool tool-icon" type="button" aria-label="About and shortcuts" aria-keyshortcuts="Shift+?">
+            <span class="ico" data-icon="info"></span>
+          </button>
+        </nav>
+      </header>
+
+      <main class="stage">
+        <section class="hero" aria-labelledby="hero-title">
+          <h1 id="hero-title" class="hero-title">Hello, World!</h1>
+          <p class="hero-lede">
+            The first words most programs ever say. Here is how the rest of the world says them: 146 greetings, each
+            delivered by paper plane.
+          </p>
+        </section>
+
+        <div class="globe-slot" aria-hidden="true"></div>
+
+        <section id="postcard" class="postcard" role="region" aria-label="Postcard" hidden></section>
+      </main>
+
+      <footer class="dock">
+        <div class="dock-inner">
+          <button id="btn-hello" class="hello-btn" type="button" aria-keyshortcuts="Space">
+            <span class="ico" data-icon="plane"></span>
+            <span class="hello-btn-label">Say hello</span>
+            <kbd aria-hidden="true">Space</kbd>
+          </button>
+          <p id="tally" class="tally">0 hellos so far</p>
+          <button id="btn-tour" class="tool tour-btn" type="button" aria-pressed="false" aria-label="Around the world" aria-keyshortcuts="T">
+            <svg class="tour-ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="20.5" pathLength="100" /></svg>
+            <span class="ico" data-icon="play"></span><span class="tool-label">Around the world</span>
+          </button>
+        </div>
+      </footer>
+
+      <div id="geo-tag" class="geo-tag" aria-hidden="true" hidden></div>
+      <div id="geo-tip" class="geo-tip" aria-hidden="true" hidden></div>
+      <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+      <div id="announcer" class="sr-only" aria-live="polite"></div>
+      <div id="dialogs"></div>
+    </div>
+
+    <noscript>
+      <p class="noscript">Hello, World! This page needs JavaScript to fly its paper planes.</p>
+    </noscript>
+  </body>
+</html>
